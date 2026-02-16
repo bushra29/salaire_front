@@ -1,0 +1,103 @@
+<div class="row">
+    <div class="col-xl-7 col-md-7">
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="card" *ngIf="categorie">
+                <div class="custom-title-wrap bar-primary">
+                    <div class="custom-title">Liste des catégories</div>
+                </div>
+            </div>
+            <div class="card-body">
+<table class="table">
+    <thead>
+        <tr >
+            <th class="text-center" scope="col">Id</th>
+            <th class="text-center" scope="col">Niveau</th>
+           <th class="text-center" scope="col">Libelle</th>
+            <th class="text-center" scope="col">Nombre echelon</th>
+            <th class="text-center" scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of categorie| paginate:  {itemsPerPage: 5,
+        currentPage: p,totalItems:totalLength}">
+            <!--*ngFor="let item of collection.data | paginate: config-->
+            <td class="text-center">{{p.idCateg}}</td>
+           <td class="text-center">{{p.niveau.libelleNiveau}}</td>
+            <td class="text-center">{{p.libelleCateg}}</td>
+            <td class="text-center">{{p.nbreEchellon}}</td>
+            <td class="text-center">
+                <button class="b2 btn-success" (click)="OnEditCategorie(p.idCateg)" >
+                    <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                <button class=" b2 btn-danger" (click)="OnDeleteCategorie(p.idCateg)">
+                <span class="fa fa-trash-o"></span></button>
+            </td>
+        </tr>
+    </tbody>
+   <!-- -->
+  </table>
+  <pagination-controls (pageChange)="p=$event"></pagination-controls>
+</div>
+</div>
+</div>
+    </div>
+
+    <div class="col-xl-5 col-md-5" >
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="custom-title-wrap bar-warning">
+                    <div class="custom-title" >Ajouter une Catégorie</div>
+                </div>
+            </div>
+            <div class="card-body" *ngIf="newCategorieFormGroup">
+                <form [formGroup]="newCategorieFormGroup">
+                    <p *ngIf="errorMessage != '' " style="color:red;">{{errorMessage}}</p>
+                    <p *ngIf="successMsg != '' " style="color:green;">{{successMsg}}</p>
+
+                    <div class="form-group col-sm-12">
+                        <div class="input-group-propend ">
+                          <span class="input-group-text">Niveau</span>
+                        </div>
+                        <select required class="form-control col-sm-12" formControlName="niveau" aria-placeholder="niveau">
+                          <option [value]="n.idNiveau" *ngFor="let n of ListNiveau">
+                            {{n.libelleNiveau}}
+                          </option>
+                        </select>
+        
+                      </div>
+
+                   <div class="form-group">
+                        <div class="col-sm-12">
+                            <input type="text" class="form-control"  formControlName="libelleCateg" id="inputEmail3" placeholder="Categorie"
+                            [ngClass]="{'is-invalid':submitted && newCategorieFormGroup.controls['libelleCateg'].errors}">
+                            <div *ngIf="submitted && newCategorieFormGroup.controls['libelleCateg'].errors" class="invalid-feedback">
+                                <div *ngIf="newCategorieFormGroup.controls['libelleCateg'].errors['libelleCateg']">Champ obligatoire</div>
+                            </div>
+                        </div>
+                   </div>
+                    
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <input type="number" class="form-control" formControlName="nbreEchellon" id="inputPassword3" placeholder=" nombre d'echelons"
+                            [ngClass]="{'is-invalid':submitted && newCategorieFormGroup.controls['nbreEchellon'].errors}">
+                            <div *ngIf="submitted && newCategorieFormGroup.controls['nbreEchellon'].errors" class="invalid-feedback">
+                                <div *ngIf="newCategorieFormGroup.controls['nbreEchellon'].errors['required']">Champ obligatoire</div>
+                            </div>
+                        </div>
+                        </div>
+    
+                    <div class="form-group row">
+                        <div class="col-sm-12 text-center">
+                            <button type="submit" class="btn btn-info" (click)="OnSaveCategorie()">Ajouter</button>
+                            <button class="btn btn-warning" (click)="OnGenererEchelon()">Generer</button>                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+   
+
+       
+
+
+</div>
+

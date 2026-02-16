@@ -1,0 +1,176 @@
+<div class="left-nav-wrap">
+  <div class="left-sidebar">
+    <nav class="sidebar-menu">
+      <ul id="nav-accordion">
+        <li class="sub-menu">
+          <a href="javascript:;" class="active">
+              <i class=" ti-home"></i>
+              <span>Home</span>
+          </a>
+         
+      </li>
+        <li class="nav-title">
+          <h5 class="text-uppercase">Modules</h5>
+        </li>
+
+        <li class="sub-menu" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])">
+          <a href="javascript:;" >
+            <i class=" icon-speech"></i>
+            <span>Informations référentiels</span>
+          </a>
+          <ul class="sub" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])">
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/pays">Pays</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/modeP">Mode de paiement</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/institution">Institutions financières</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/fonction">Fonction</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/titre">Titre</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/situationM">Situation matrimoniale</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/annee">Année</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER'])"><a  routerLink="/mois">Mois</a></li>
+          </ul>
+        </li>
+          
+        <li class="sub-menu" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER2'])">
+          <a href="javascript:;">
+            <i class=" icon-grid"></i>
+            <span>Conventions collectives</span>
+          </a>
+          <ul class="sub" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER2'])">
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN'])"><a  routerLink="/niveau">Niveau</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN'])"><a  routerLink="/categorie">Categorie</a></li>
+            <li *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER2'])"><a  routerLink="/echelon">Echelon</a></li>
+          </ul>
+        </li>
+
+        <li class="sub-menu" *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+          <a href="javascript:;">
+            <i class=" ti-pie-chart"></i>
+            <span>Contrat</span>
+          </a>
+          <ul class="sub" *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+            <li><a  routerLink="/typeContrat">Type de Contrat</a></li>
+            <li><a  routerLink="/agent">Agent</a></li>
+            <li><a  routerLink="/contrat">Editer un contrat</a></li>
+          </ul>
+        </li>
+
+        <li class="sub-menu" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER2'])">
+          <a href="javascript:;">
+            <i class="icon-calendar"></i>
+            <span>Primes/Retenues </span>
+          </a>
+          <ul class="sub" *ngIf="authService.roleMatch(['ROLE_ADMIN','ROLE_USER2'])">
+           <!---- <li><a  routerLink="/typeRubrique">Type de Rubrique</a></li>-->
+            <li><a  routerLink="/portee">Portée</a></li>
+            <li><a  routerLink="/sens">Sens</a></li>
+            <li><a  routerLink="/rubrique">Rubrique</a></li>
+            <li><a  routerLink="/primeG">Grille Prime globale</a></li>
+            <li><a  routerLink="/primeI">Grille Prime individuelle</a></li>
+            <li><a  routerLink="/retenue">Grille Retenue</a></li>
+
+          </ul>
+        </li>
+
+
+        <li class="sub-menu" *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+          <a href="javascript:;">
+            <i class=" ti-pencil-alt"></i>
+            <span>Bulletins de salaire</span>
+          </a>
+          <ul class="sub" *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+            <li><a  routerLink="/bulletin">Edition des bulletins</a></li>
+           <!---- <li><a  routerLink="/grilleSalariale">GrilleSalariale</a></li>-->
+            <li><a  routerLink="/grilleFiscale">GrilleFiscale</a></li>
+          </ul>
+        </li>
+
+
+        <li *ngIf="authService.roleMatch(['ROLE_ADMIN'])" class="nav-title">
+          <h5 class="text-uppercase">Mail & SMS</h5>
+        </li>
+
+        <li  *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+          <a routerLink="/mail">
+            <i class="fa fa-circle-o text-danger"></i>
+            <span>Envoyer Mail</span>
+          </a>
+        </li>
+
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+        
+        <li>
+          <a >
+            <span></span>
+          </a>
+        </li>
+
+       <!---- <li *ngIf="authService.roleMatch(['ROLE_ADMIN'])">
+          <a href="email-template/index.html" target="_blank">
+            <i class="fa fa-circle-o text-success"></i>
+            <span>Envoyer SMS</span>
+          </a>
+        </li>-->
+      </ul>
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="card card-shadow mb-4">
+                            <div class="card-header border-0">
+                                <div class="card" *ngIf="grilleSalariale">
+                                <div class="custom-title-wrap bar-primary">
+                                    <div class="custom-title">Grille Salariale</div>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="card-body- pt-3 pb-4">
+                                <div class="table-responsive">
+                                    <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                                        <thead>
+                                        <tr>
+                                            <th>id</th>
+                                            <th>date Grille</th>
+                                            <th>Bulletin</th>
+                                            <th>Contrat</th>
+                                            <th>montantSalaire</th>
+                                            <th>Prime Globale</th>
+                                            <th>montantPrimeG</th>
+                                            <th>tauxPg</th>
+                                            <th>Prime Individuelle</th>
+                                            <th>montantPrimeI</th>
+                                            <th>tauxPi</th>
+                                            <th>Retenue</th>
+                                            <th>montantRetenue</th>
+                                            <th>tauxRetenue</th>
+                                            <th>tauxPatron</th>
+                                            <th>tauxEmploy</th>
+                                            <th>tauxFixe</th>
+                                            <th></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr  *ngFor="let g of grilleSalariale| paginate:  {itemsPerPage: 5,
+                                            currentPage: p,totalItems:totalLength}">
+                                            <td>{{g.idGrille}}</td>
+                                            <td>{{g.dateGrille|date:"dd-mm-yyyy"}}</td>
+                                            <td>{{g.bulletinSalaire.idBulletin}}</td>
+                                            <td>{{g.contrat.idContrat}}</td>
+                                            <td>{{g.montantSalaire}}</td>
+                                            <td>{{g.primeGlobale.libellePrimeG}}</td>
+                                            <td>{{g.montantPrimeG}}</td>
+                                            <td>{{g.tauxPg}}</td>
+                                            <td>{{g.primeIndividuelle.libellePrimeI}}</td>
+                                            <td>{{g.montantPrimeI}}</td>
+                                            <td>{{g.tauxPi}}</td>
+                                            <td>{{g.retenue.libelleRetenue}}</td>
+                                            <td>{{g.montantRetenue}}</td>
+                                            <td>{{g.tauxRetenue}}</td>
+                                            <td>{{g.tauxPatron}}</td>
+                                            <td>{{g.tauxEmploy}}</td>
+                                            <td>{{g.tauxFixe}}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <pagination-controls (pageChange)="p=$event"></pagination-controls>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+          

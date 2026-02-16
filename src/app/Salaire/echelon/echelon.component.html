@@ -1,0 +1,106 @@
+<div class="row">
+    <div class="col-xl-7 col-md-7">
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="card" *ngIf="echelon">
+                <div class="custom-title-wrap bar-primary">
+                    <div class="custom-title">Liste des echelons</div>
+                </div>
+            </div>
+            <div class="card-body">
+<table class="table">
+    <thead>
+        <tr >
+            <th scope="col">Id</th>
+            <th scope="col">Categorie</th>
+            <th scope="col">Echelon</th>
+            <th scope="col">Salaire</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of echelon| paginate:  {itemsPerPage: 5,
+        currentPage: p,totalItems:totalLength}">
+            <!--*ngFor="let item of collection.data | paginate: config-->
+            <td>{{p.idEchel}}</td>
+            <td>{{p.categorie.libelleCateg}}</td>
+            <td>{{p.libelleEchel}}</td>
+             <td>{{p.salaire}}</td>
+            <td>
+                <button class="b2 btn-success" (click)="OnEditEchelon(p.idEchel)" >
+                    <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                <button class=" b2 btn-danger" (click)="OnDeleteEchelon(p.idEchel)">
+                <span class="fa fa-trash-o"></span></button>
+            </td>
+        </tr>
+    </tbody>
+   <!-- -->
+  </table>
+  <pagination-controls (pageChange)="p=$event"></pagination-controls>
+</div>
+</div>
+</div>
+    </div>
+
+    <div class="col-xl-5 col-md-5" >
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="custom-title-wrap bar-warning">
+                    <div class="custom-title">Ajouter un echelon</div>
+                </div>
+            </div>
+            <div class="card-body" *ngIf="newEchelonFormGroup">
+                <form [formGroup]="newEchelonFormGroup" (ngSubmit)="OnSaveEchelon()">
+                    <p *ngIf="errorMessage != '' " style="color:red;">{{errorMessage}}</p>
+                    <p *ngIf="successMsg != '' " style="color:green;">{{successMsg}}</p>
+
+                    <div class="m-3 imput-group">
+                        <div class="input-group-propend">
+                          <span class="input-group-text">Categorie</span>
+                        </div>
+                        <select required class="form-control" formControlName="categorie">
+                          <option [value]="categorie.idCateg" *ngFor="let categorie of ListCategorie">
+                            {{categorie.libelleCateg}}
+                          </option>
+                        </select>
+                        </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <input type="text" class="form-control"  formControlName="libelleEchel" id="inputEmail3" placeholder="libelle Echelon"
+                            [ngClass]="{'is-invalid':submitted && newEchelonFormGroup.controls['libelleEchel'].errors}">
+                            <div *ngIf="submitted && newEchelonFormGroup.controls['libelleEchel'].errors" class="invalid-feedback">
+                                <div *ngIf="newEchelonFormGroup.controls['libelleEchel'].errors['required']">Champ obligatoire</div>
+                            </div>
+                        </div>
+                    <div><h3></h3></div>
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <input type="number" class="form-control" formControlName="salaire" id="inputPassword3" placeholder="salaire"
+                            [ngClass]="{'is-invalid':submitted && newEchelonFormGroup.controls['salaire'].errors}">
+                            <div *ngIf="submitted && newEchelonFormGroup.controls['salaire'].errors" class="invalid-feedback">
+                                <div *ngIf="newEchelonFormGroup.controls['salaire'].errors['required']">Champ obligatoire</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    
+        
+    
+                    <div class="form-group row">
+                        <div class="col-sm-12 text-center">
+                            <button type="submit" class="btn btn-info">Ajouter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+   
+
+       
+
+
+</div>
+
+

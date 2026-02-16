@@ -1,0 +1,520 @@
+
+  <div class="col-sm-12">
+ <!--- <div *ngIf="SearchFormGroup">
+    <form [formGroup]="SearchFormGroup" method="get">
+      <input type="text" formArrayName="keyword" class="form-control"  placeholder="Rechercher" >
+     
+
+      <button (click)="OnSearchAgent(keyword)">Go</button>
+    </form>
+  </div>-->
+ <!-- <div class="search-agent">
+    <input type="text" [(ngModel)]="SearchText" placeholder="Rechercher" >
+  </div>-->
+ <!---- <div class="search-box">
+    <input (input)="OnSearch()" [(ngModel)]="searchInput" class="form-control"
+           name="search-input"
+           placeholder="Rechercher..." type="text">
+    <i class="ri-search-line search-icon"></i>
+</div>-->
+
+    <div class="modal fade" id="monModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <!--<button type="button" class="close " data-dismiss="modal">X</button>-->
+            <!--<div class="custom-title-wrap bar-warning">-->
+            <div class="custom-title-wrap bar-warning">
+              Ajouter un agent</div>
+            <div><button type="button" class="close " data-dismiss="modal">X</button></div>
+
+            <!--</div>-->
+          </div>
+          <div class="modal-body" *ngIf="newAgentFormGroup">
+            <form class="" [formGroup]="newAgentFormGroup" >
+
+              <div class="form-group">
+                  <div class="col-sm-12">
+                    <input type="text" class="form-control" formControlName="matricule" id="inputEmail3"
+                      placeholder="Matricule"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['matricule'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['matricule'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['matricule'].errors['required']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                  </div>
+
+              <div class="form-group">
+                <div class="col-sm-12">
+                    <input type="text" class="form-control" formControlName="nomAgent" id="inputEmail3"
+                      placeholder="Nom de l'agent"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['nomAgent'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['nomAgent'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['nomAgent'].errors['required']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                  </div>
+                
+
+
+                <!--<div class="form-group">-->
+                  <div class="form-group">
+                  <div class="col-sm-12">
+                    <input type="text" class="form-control" formControlName="prenomAgent" id="inputPassword3"
+                      placeholder="prénoms"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['prenomAgent'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['prenomAgent'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['prenomAgent'].errors['required']">Champ obligatoire
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              
+
+               <div class="col-sm-12 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Genre*</span>
+                </div>
+                <select required class="form-control" formControlName="genre">
+                  <option value="masculin">Masculin</option>
+                  <option value="feminin">Feminin</option>
+                </select>
+              </div>
+<div><h1></h1></div>
+              <div class="form-group">
+                  <div class="col-sm-12">
+                    <input type="Text" class="form-control" formControlName="contact" id="inputPassword3"
+                      placeholder="contact"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['contact'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['contact'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['contact'].errors['required']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                  </div>
+<div><h1></h1></div>
+
+                  <div class="form-group">
+                  <div class="col-sm-12">
+                    <input type="email" class="form-control" formControlName="email" id="inputPassword3"
+                      placeholder="email"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['email'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['email'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['email'].errors['email']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                </div>
+             
+              <div class="col-sm-12 imput-group">
+                <label for="inputPassword3" class="form-label">Date de naissance*</label>
+                  <div class="col-sm-12">
+                    <input type="date" class="form-control" formControlName="dateNaiss" id="inputPassword3"
+                      placeholder="dateNaiss"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['dateNaiss'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['dateNaiss'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['dateNaiss'].errors['dateNaiss']">Champ obligatoire</div>
+                    </div>
+                  </div>
+              </div>
+
+                <div class="col-sm-12 imput-group">
+                  <label for="inputPassword3" class="form-label">Date d'embauche*</label>
+                  <div class="col-sm-12">
+                    <input type="date" class="form-control" formControlName="dateEmbau" id="inputPassword3"
+                      placeholder="dateEmbau"
+                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['dateEmbau'].errors}">
+                    <div *ngIf="submitted && newAgentFormGroup.controls['dateEmbau'].errors" class="invalid-feedback">
+                      <div *ngIf="newAgentFormGroup.controls['dateEmbau'].errors['dateEmbau']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                  </div>
+                  
+               
+              
+              <div class="form-group">
+                <label for="inputPassword3" class="form-label">N° de compte*</label>
+                <div class="col-sm-12">
+                  <input type="text" class="form-control" formControlName="numCompte" id="inputPassword3"
+                    placeholder="numCompte"
+                    [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['numCompte'].errors}">
+                  <div *ngIf="submitted && newAgentFormGroup.controls['numCompte'].errors" class="invalid-feedback">
+                    <div *ngIf="newAgentFormGroup.controls['numCompte'].errors['numCompte']">Champ obligatoire</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-12 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Fonction*</span>
+                </div>
+                <select required class="form-control" formControlName="fonction">
+                  <option value="{{fonction.idFonct}}" *ngFor="let fonction of ListFonction">
+                    {{fonction.libelleFonct}} 
+                  </option>
+                </select>
+
+              </div>
+              <div class="col-sm-12 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Titre*</span>
+                </div>
+                <select required class="form-control" formControlName="titre">
+                  <option [value]="titre.idTitre" *ngFor="let titre of ListTitre">
+                    {{titre.libelleTitre}}
+                  </option>
+                </select>
+
+              </div>
+              <div class="col-sm-12 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Pays*</span>
+                </div>
+                <select required class="form-control" formControlName="pays">
+                  <option [value]="pays.idPays" *ngFor="let pays of ListPays">
+                    {{pays.nomPays}}
+                  </option>
+                </select>
+
+              </div>
+
+              <div class="m-3 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Situation matrimoniale*</span>
+                </div>
+                <select required class="form-control" formControlName="situationMatrimoniale">
+                  <option [value]="situationM.idSitMat" *ngFor="let situationM of ListSitMat">
+                    {{situationM.libelleSitMat}}
+                  </option>
+                </select>
+              </div>
+
+              <div class="m-3 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">Institution Financière</span>
+                </div>
+                <select required class="form-control" formControlName="institutionFinanciere">
+                  <option [value]="institution.idInsti" *ngFor="let institution of ListInsti">
+                    {{institution.nomInsti}}
+                  </option>
+                </select>
+
+              </div>
+              <div class="m-3 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">ModeP</span>
+                </div>
+                <select required class="form-control" formControlName="modeDePaiement">
+                  <option [value]="modeP.idModeP" *ngFor="let modeP of ListModeP">
+                    {{modeP.libelleModeP}}
+                  </option>
+                </select>
+
+              </div> 
+
+              <div class="modal-footer">
+                <div class="col-sm-12 text-center">
+                  <button  class="btn btn-info" (click)="OnSaveAgent()">Ajouter</button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-------------------------------------------Fin formulaire------------------------------------------------------>
+  <div class="row">
+    <div class="col-xl-12">
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+              <div class="card" *ngIf="agent">
+                <div class="custom-title-wrap bar-primary">
+                    <div class="custom-title">Liste des Agents</div>
+                </div>
+            </div>
+          </div>
+            <div class="card-body- pt-3 pb-4">
+              <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#monModal">
+                Nouvel Agent </button>
+                <div class="table-responsive">
+                  
+                    <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                        <thead>
+                        <tr>
+                            
+                              <th>Matricule</th>
+                              <th>Nom</th>
+                              <th>Prénoms</th>
+                              <!--<th>Genre</th>-->
+                              <th>Email</th>
+                             <!-- <th>Contacts</th>-->
+                              <th>Date de naissance</th>
+                              <th>Date d'embauche</th>
+                              <!--<th>N° de compte</th>-->
+                              <th>Fonction</th>
+                              <th>Titre</th>
+                              <td>Etat</td>
+                              <!--<th>Pays</th>
+                              <th>Situation matrimoniale</th>
+                              <th>Institutions financières</th>
+                              <th>Mode de paiement</th>-->
+                              <!--<th>Détails</th>-->
+                              <th>Actions</th>
+                              </tr>
+                        </thead>
+                        
+                        <tbody>
+                        <!--<tr *ngFor="let a of agent| paginate:  {itemsPerPage: 5,
+                                  currentPage: p,totalItems:totalLength}|filter:SearchText">-->
+                            <tr *ngFor="let a of agent| paginate:  {itemsPerPage: 5,
+                                    currentPage: p,totalItems:totalLength}">
+                                    
+                                 
+                                  <td>{{a.matricule}}</td>
+                                  <td>{{a.nomAgent}}</td>
+                                  <td>{{a.prenomAgent}}</td>
+                                 <!-- <td>{{a.genre}}</td>-->
+                                  <td>{{a.email}}</td>
+                                 <!-- <td>{{a.contact}}</td>-->
+                                  <td>{{a.dateNaiss|date:"dd-MM-YYYY"}}</td>
+                                  <td>{{a.dateEmbau|date:"dd-MM-YYYY"}}</td>
+                                  <!--<td>{{a.numCompte}}</td>-->
+                                  <td>{{a.fonction.libelleFonct}}</td> 
+                                  <td>{{a.titre.libelleTitre}}</td>
+                                <!-- <td>{{a.pays.nomPays}}</td>
+                                  <td>{{a.situationMatrimoniale.libelleSitMat}}</td>
+                                  <td>{{a.institutionFinanciere.nomInsti}}</td>
+                                  <td>{{a.modeDePaiement.libelleModeP}}</td>--> 
+                                  <!--<td>
+                                    <button *ngIf="a.etat==true" type="button" class="btn btn-success">Actif</button>
+                                    <button *ngIf="a.etat==false" type="button" class="btn btn-danger">Inactif</button>
+                                </td>
+                                <td>
+                                    <button *ngIf="a.etat==true" type="button" class="btn btn-success" disabled="disabled">Activer</button>
+                                    <button *ngIf="a.etat==false" type="button" class="btn btn-success" (click)=" OnSetAgentActive(a.idAgent)">Activer</button>
+                                </td>-->
+                               
+                                      <td>
+                                        <button *ngIf="a.etat==true" type="button" class="btn btn-warning btn-sm form-pill">Actif</button>
+                                        <button *ngIf="a.etat==false" type="button" class="btn btn-dark btn-sm form-pill">Inactif</button>
+                                    </td>
+
+                                   <!--- <td>
+                                      <button type="button" class=" b2 btn btn-succes" routerLink="/agent-details" data-toggle="modal" data-target="#exampleModalLong">
+                                        <i id="myicon1" class=" fa fa-search">Details</i></button></td>
+                                      -->
+                                    <td>
+                                    <button  class="b2 btn-success" (click)="OnEditAgent(a.idAgent)" data-toggle="modal" data-target="#exampleModal">
+                                      <i class="fa fa-pencil" aria-hidden="true"></i></button>
+
+                                    <button  class=" b2 btn-danger" (click)="OnDeleteAgent(a.idAgent)">
+                                      <span class="fa fa-trash-o"></span></button>
+                                  </td> 
+
+                                  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                      <div class="modal-content">
+                                        <div class="modal-header">
+                                          <h5 class="modal-title" id="exampleModalLabel">Modifier Agent </h5>
+                                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                          </button>
+                                        </div>
+                                        <div class="modal-body">
+                                          <div class="modal-body" *ngIf="newAgentFormGroup">
+                                            <form class="" [formGroup]="newAgentFormGroup" >
+                                
+                                              <div class="form-row">
+                                                <div class="col">
+                                                  <label for="inputEmail3" class="form-label">Noms*</label>
+                                                  <div class="col-sm-9">
+                                                    <input type="text" class="form-control" formControlName="nomAgent" id="inputEmail3"
+                                                      placeholder="Nom de l'agent"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['nomAgent'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['nomAgent'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['nomAgent'].errors['required']">Champ obligatoire</div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                
+                                                <!--<div class="form-group">-->
+                                                <div class="col">
+                                                  <label for="inputPassword3" class="form-label">Prénoms*</label>
+                                                  <div class="col-sm-9">
+                                                    <input type="text" class="form-control" formControlName="prenomAgent" id="inputPassword3"
+                                                      placeholder="prénoms"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['prenomAgent'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['prenomAgent'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['prenomAgent'].errors['required']">Champ obligatoire
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                
+                                               <div class="m-3 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Genre*</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="genre">
+                                                  <option value="masculin">Masculin</option>
+                                                  <option value="feminin">Feminin</option>
+                                                </select>
+                                
+                                              </div>
+                                
+                                              <div class="form-row">
+                                               
+                                                  <label for="inputPassword3" class="form-label">Contact*</label>
+                                                  <div class="col-sm-9">
+                                                    <input type="number" class="form-control" formControlName="contact" id="inputPassword3"
+                                                      placeholder="contact"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['contact'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['contact'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['contact'].errors['contact']">Champ obligatoire</div>
+                                                    </div>
+                                                  </div>
+
+                                                  <label for="inputPassword3" class="form-label">Email*</label>
+                                                  <div class="col-sm-9">
+                                                    <input type="email" class="form-control" formControlName="email" id="inputPassword3"
+                                                      placeholder="email"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['email'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['email'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['email'].errors['email']">Champ obligatoire</div>
+                                                    </div>
+                                                  </div>
+                                              </div>
+                                              <div class="form-row">
+                                
+                                                  <label for="inputPassword3" class="form-label">Date de naissance*</label>
+                                                  <div class="col-sm-12">
+                                                    <input type="date" class="form-control" formControlName="dateNaiss" id="inputPassword3"
+                                                      placeholder="dateNaiss"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['dateNaiss'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['dateNaiss'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['dateNaiss'].errors['dateNaiss']">Champ obligatoire</div>
+                                                    </div>
+                                                  </div>
+                                                
+                                
+                                                  <div class="form-group col-sm-12">
+                                                  <label for="inputPassword3" class="form-label">Date d'embauche*</label>
+                                                  <div class="col-sm-12">
+                                                    <input type="date" class="form-control" formControlName="dateEmbau" id="inputPassword3"
+                                                      placeholder="dateEmbau"
+                                                      [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['dateEmbau'].errors}">
+                                                    <div *ngIf="submitted && newAgentFormGroup.controls['dateEmbau'].errors" class="invalid-feedback">
+                                                      <div *ngIf="newAgentFormGroup.controls['dateEmbau'].errors['dateEmbau']">Champ obligatoire</div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                            
+                                              <div class="col-sm-12 form-group">
+                                                <label for="inputPassword3" class="form-label">N° de compte*</label>
+                                                <div class="col-sm-9">
+                                                  <input type="number" class="form-control" formControlName="numCompte" id="inputPassword3"
+                                                    placeholder="numCompte"
+                                                    [ngClass]="{'is-invalid':submitted && newAgentFormGroup.controls['numCompte'].errors}">
+                                                  <div *ngIf="submitted && newAgentFormGroup.controls['numCompte'].errors" class="invalid-feedback">
+                                                    <div *ngIf="newAgentFormGroup.controls['numCompte'].errors['numCompte']">Champ obligatoire</div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Fonction*</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="fonction">
+                                                  <option value="{{fonction.idFonct}}" *ngFor="let fonction of ListFonction">
+                                                    {{fonction.libelleFonct}} 
+                                                  </option>
+                                                </select>
+                                
+                                              </div>
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Titre*</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="titre">
+                                                  <option [value]="titre.idTitre" *ngFor="let titre of ListTitre">
+                                                    {{titre.libelleTitre}}
+                                                  </option>
+                                                </select>
+                                
+                                              </div>
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Pays*</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="pays">
+                                                  <option [value]="pays.idPays" *ngFor="let pays of ListPays">
+                                                    {{pays.nomPays}}
+                                                  </option>
+                                                </select>
+                                
+                                              </div>
+                                
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Situation matrimoniale*</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="situationMatrimoniale">
+                                                  <option [value]="situationM.idSitMat" *ngFor="let situationM of ListSitMat">
+                                                    {{situationM.libelleSitMat}}
+                                                  </option>
+                                                </select>
+                                              </div>
+                                
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">Institution Financière</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="institutionFinanciere">
+                                                  <option [value]="institution.idInsti" *ngFor="let institution of ListInsti">
+                                                    {{institution.nomInsti}}
+                                                  </option>
+                                                </select>
+                                
+                                              </div>
+                                              <div class="col-sm-12 imput-group">
+                                                <div class="input-group-propend">
+                                                  <span class="input-group-text">ModeP</span>
+                                                </div>
+                                                <select required class="form-control" formControlName="modeDePaiement">
+                                                  <option [value]="modeP.idModeP" *ngFor="let modeP of ListModeP">
+                                                    {{modeP.libelleModeP}}
+                                                  </option>
+                                                </select>
+                                
+                                              </div> 
+                                </div>
+                                            </form>
+                                          </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                          <div class="col-sm-12 text-center">
+                                          <button type="button" class="btn btn-info" data-dismiss="modal" (click)="OnSaveAgent()">Valider</button>
+                                        </div>
+                
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                <!--------------------------------------modal pour details-------------------------------------------------------------->
+
+<!-- Modal -->
+                  </tr>
+                        </tbody>
+                    </table>
+                    <pagination-controls (pageChange)="p=$event"></pagination-controls>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

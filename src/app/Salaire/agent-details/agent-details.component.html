@@ -1,0 +1,161 @@
+<div class="row">
+    <div class="col-xl-12 col-md-12">
+      <div class="card card-shadow mb-4">
+        <div class="card-header">
+          <div class="custom-title-wrap bar-danger">
+            <div class="custom-title">Informations de L'agent</div>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-unstyled mb-0 list-widget notification-widget">
+  
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-success st-alphabet">
+                  <i class="fa fa-child"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Nom et Prénoms</span>
+                  <p class="mb-0">{{agent.nomAgent}} {{agent.prenomAgent}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-genderless"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Genre</span>
+                  <p class="mb-0">{{agent.genre}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-genderless"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Email</span>
+                  <p class="mb-0">{{agent.email}}</p>
+                </div>
+              </div>
+            </li>
+
+              <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+                <div class="media d-flex align-items-center">
+                  <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                    <i class="fa fa-genderless"></i>
+                  </div>
+                  <div class="media-body ">
+                    <span class="text-muted">Genre</span>
+                    <p class="mb-0">{{agent.contact}}</p>
+                  </div>
+                </div>
+              </li>
+
+           
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-calendar"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Date de naissance</span>
+                  <p class="mb-0">{{agent.dateNaiss}} | date: 'd, MMM, y'}}</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-calendar"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Date d'embauche</span>
+                  <p class="mb-0">{{agent.dateEmbau}} | date: 'd, MMM, y'}}</p>
+                </div>
+              </div>
+            </li>
+           
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-ge"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">N° de compte</span>
+                  <p class="mb-0">{{agent.numCompte}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-user"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Fonction</span>
+                  <p class="mb-0">{{agent.fonction.libelleFonct}}  {{agent.titre.libelleTitre}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-user"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Pays</span>
+                  <p class="mb-0">{{agent.pays.nomPays}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-y-combinator"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Situation matrimoniale</span>
+                  <p class="mb-0">{{agent.situationMatrimoniale.libelleSitMat}}</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-sort-numeric-asc"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Institution financière</span>
+                  <p class="mb-0">{{agent.institutionFinanciere.nomInsti}}</p>
+                </div>
+              </div>
+            </li>
+            <li class="list-widget-border pl-4 pr-4 pt-2 pb-2">
+              <div class="media d-flex align-items-center">
+                <div class="mr-3 rounded-circle bg-warning st-alphabet">
+                  <i class="fa fa-sort-numeric-asc"></i>
+                </div>
+                <div class="media-body ">
+                  <span class="text-muted">Mode de paiement</span>
+                  <p class="mb-0">{{agent.modeDePaiement.libelleModeP}}</p>
+                </div>
+              </div>
+            </li>
+            
+            <li class="text-center p-3">
+              <a href="javascript:;" class="text-secondary">
+                <i class=" vl_ellipsis-fill-h"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  

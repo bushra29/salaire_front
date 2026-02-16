@@ -1,0 +1,9 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light" *ngIf="this.authService.roleMatch(['ROLE_ADMIN'])">
+
+    <div class="container-fluid space-beetween">
+
+
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+            <i class="fas fa-align-left"></i>
+            <span>SYG-SALAIRE</span>
+        </button>

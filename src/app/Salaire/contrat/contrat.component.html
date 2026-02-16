@@ -1,0 +1,390 @@
+<div class="col-md-12">
+  <div class="modal fade" id="monModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <!--<button type="button" class="close " data-dismiss="modal">X</button>-->
+          <!--<div class="custom-title-wrap bar-warning">-->
+          <div class="custom-title-wrap bar-warning">
+            Créer un contrat</div>
+          <div><button type="button" class="close " data-dismiss="modal">X</button></div>
+
+          <!--</div>-->
+        </div>
+        <div class="modal-body" *ngIf="newContratFormGroup">
+          <form class="" [formGroup]="newContratFormGroup">
+
+            <div class="form-group">
+                <label for="inputEmail3" class="form-label">Date debut</label>
+                <div class="col-sm-12">
+                  <input type="date" class="form-control" formControlName="dateDebut" id="inputEmail3"
+                    placeholder="date début"
+                    [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateDebut'].errors}">
+                  <div *ngIf="submitted && newContratFormGroup.controls['dateDebut'].errors" class="invalid-feedback">
+                    <div *ngIf="newContratFormGroup.controls['dateDebut'].errors['required']">Champ obligatoire</div>
+                  </div>
+                </div>
+              </div>
+
+              <!--<div class="form-group">-->
+              <div class="form-group">
+                <label for="inputEmail3" class="form-label">Date fin</label>
+                <div class="col-sm-12">
+                  <input type="date" class="form-control" formControlName="dateFin" id="inputEmail3"
+                    placeholder="date fin"
+                    [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateFin'].errors}">
+                  <div *ngIf="submitted && newContratFormGroup.controls['dateFin'].errors" class="invalid-feedback">
+                    <div *ngIf="newContratFormGroup.controls['dateFin'].errors['required']">Champ obligatoire</div>
+                  </div>
+                </div>
+              </div>
+
+             <!---- <div class="col-md-12 imput-group">
+                <div class="input-group-propend">
+                  <span class="input-group-text">categorie Initiale</span>
+                </div>
+                <select required class="form-control" formControlName="echelon">
+                  <option [value]="echelon.categorie.idCateg" *ngFor="let echelon of ListEchelon">
+                    {{echelon.categorie.libelleCateg}}
+                  </option>
+                </select>
+              </div>-->
+
+              <div class="form-group">
+                <div class="col-sm-12">
+                    <input type="text" class="form-control"  formControlName="categorieInitiale" id="inputEmail3" placeholder="categorie Initiale"
+                    [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['categorieInitiale'].errors}">
+                    <div *ngIf="submitted && newContratFormGroup.controls['categorieInitiale'].errors" class="invalid-feedback">
+                        <div *ngIf="newContratFormGroup.controls['categorieInitiale'].errors['required']">Champ obligatoire</div>
+                  </div>
+                </div>
+              </div>
+
+           <!---- <div class="form-row">
+              
+                <div class="col">
+                  <label for="inputEmail3" class="form-label">categorie Initiale</label>
+                  <div class="col-sm-9">
+                    <input type="text" class="form-control" formControlName="categorieInitiale" id="inputEmail3"
+                      placeholder="categorieInitiale"
+                      [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['categorieInitiale'].errors}">
+                    <div *ngIf="submitted && newContratFormGroup.controls['categorieInitiale'].errors"
+                      class="invalid-feedback">
+                      <div *ngIf="newContratFormGroup.controls['categorieInitiale'].errors['required']">Champ
+                        obligatoire</div>
+                    </div>
+                  </div>-->
+                  
+                <div class=form-group>
+                    <label for="inputEmail3" class="form-label">Date entree Categorie</label>
+                    <div class="col-sm-9">
+                      <input type="date" class="form-control" formControlName="dateEntreeCateg" id="inputEmail3"
+                        placeholder="date Entree Categorie"
+                        [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateEntreeCateg'].errors}">
+                      <div *ngIf="submitted && newContratFormGroup.controls['dateEntreeCateg'].errors"
+                        class="invalid-feedback">
+                        <div *ngIf="newContratFormGroup.controls['dateEntreeCateg'].errors['required']">Champ obligatoire
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                
+
+                <div class="col-sm-12 imput-group">
+                  <div class="input-group-propend">
+                    <span class="input-group-text">Echelon actuel</span>
+                  </div>
+                  <select required class="form-control" formControlName="echelon">
+                    <option [value]="echelon.idEchel" *ngFor="let echelon of ListEchelon">
+                      {{echelon.libelleEchel}}
+                    </option>
+                  </select>
+                </div>
+                 
+
+                <div class="form-group">
+
+                  <label for="inputEmail3" class="form-label">Date entree Echelon</label>
+                  <div class="col-sm-12">
+                    <input type="date" class="form-control" formControlName="dateEntreeEchelon" id="inputEmail3"
+                      placeholder="dateEntreeEchelon"
+                      [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateEntreeEchelon'].errors}">
+                    <div *ngIf="submitted && newContratFormGroup.controls['dateEntreeEchelon'].errors"
+                      class="invalid-feedback">
+                      <div *ngIf="newContratFormGroup.controls['dateEntreeEchelon'].errors['required']">Champ
+                        obligatoire</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-12 imput-group">
+                  <div class="form-group">
+                    <label for="inputEmail3" class="form-label">Etat</label>
+                    <select required class="form-control" formControlName="etat">
+                      <option value="true">Actif</option>
+                      <option value="false">Inactif</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="m-3 imput-group">
+                  <div class="input-group-propend">
+                    <span class="input-group-text">Type contrat</span>
+                  </div>
+                  <select required class="form-control" formControlName="typeContrat">
+                    <option [value]="typeContrat.idTypeC" *ngFor="let typeContrat of ListTypeC">
+                      {{typeContrat.libelleTypeC}}
+                    </option>
+                  </select>
+
+                </div>
+
+                <div class="m-3 imput-group">
+                  <div class="input-group-propend">
+                    <span class="input-group-text">Agent</span>
+                  </div>
+                  <select required class="form-control" formControlName="agent">
+                    <option [value]="agent.idAgent" *ngFor="let agent of ListAgent">
+                      {{agent.nomAgent}}
+                    </option>
+                  </select>
+                </div>
+
+              
+
+                <div class="modal-footer">
+                  <div class="col-sm-12 text-center">
+                    <button type="submit" class="btn btn-info" (click)="OnSaveContrat()" data-dismiss="modal"
+                     >Ajouter</button>
+                  </div>
+                </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-------------------------------------------Fin formulaire------------------------------------------------------>
+  <div class="row">
+    <div class="col-xl-12">
+      <div class="card card-shadow mb-4">
+        <div class="card-header border-0">
+          <div class="custom-title-wrap bar-primary">
+            <div class="custom-title">Liste des contrats</div>
+          </div>
+        </div>
+        <div class="card-body- pt-3 pb-4">
+          <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#monModal">
+            Nouveau contrat</button>
+          <div class="table-responsive">
+            <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+              <thead>
+                <tr>
+                  <th scope="col">Id</th>
+                  <th scope="col">Nom Agent</th>
+                  <th scope="col">Type Contrat</th>
+                  <th scope="col">Date début</th>
+                  <th scope="col">Date fin</th>
+                <!----  <th scope="col">Date entree echelon</th>
+                  <th scope="col">Date entree categorie</th>-->
+                  <th scope="col">categorie initiale</th>
+                  <th scope="col">Echelon actuel</th>
+                  <th scope="col">Etat</th>
+                  <!--<th scope="col">Activation</th>-->
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of contrat| paginate:  {itemsPerPage: 5, currentPage: p,totalItems:totalLength}">
+                  <td>{{p.idContrat}}</td>
+                  <td>{{p.agent.nomAgent}}</td>
+                  <td>{{p.typeContrat.libelleTypeC}}</td>
+                  <td>{{p.dateDebut|date:"dd-MM-YYYY"}}</td>
+                  <td>{{p.dateFin|date:"dd-MM-YYYY"}}</td>
+                 <!----<td>{{p.dateEntreeEchelon|date:"dd-MM-YYYY"}}</td>
+                  <td>{{p.dateEntreeCateg|date:"dd-MM-YYYY"}}</td>-->
+                  <td>{{p.categorieInitiale}}</td>
+                  <td>{{p.echelon.libelleEchel}}</td>
+                  <td>
+                    <button *ngIf="p.etat==true" type="button" class="btn btn-warning btn-sm form-pill">Actif</button>
+                    <button *ngIf="p.etat==false" type="button" class="btn btn-dark btn-sm form-pill">Inactif</button>
+                </td>
+                <!--<td>
+                    <button *ngIf="p.etat==true" type="button" class="btn btn-success btn-sm" disabled="disabled">Activer</button>
+                    <button *ngIf="p.etat==false" type="button" class="btn btn-success btn-sm" (click)=" OnSetContratActive(p.idContrat)">Activer</button>
+                </td>-->
+                 
+
+                  <td>
+                    <button class="b2 btn-success" (click)="OnEditContrat(p.idContrat)" data-toggle="modal"
+                      data-target="#exampleModal">
+                      <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                    <button class=" b2 btn-danger" (click)="OnDeleteContrat(p.idContrat)">
+                      <span class="fa fa-trash-o"></span></button>
+             
+                  </td>
+                  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog"
+                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalLabel">Modifier contrat</h5>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                        </div>
+                        <div class="modal-body">
+                          <div class="modal-body" *ngIf="newContratFormGroup">
+                            <form class="" [formGroup]="newContratFormGroup">
+
+                              <div class="form-group">
+                                  <label for="inputEmail3" class="form-label">Date debut</label>
+                                  <div class="col-sm-12">
+                                    <input type="date" class="form-control" formControlName="dateDebut" id="inputEmail3"
+                                      placeholder="date début"
+                                      [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateDebut'].errors}">
+                                    <div *ngIf="submitted && newContratFormGroup.controls['dateDebut'].errors" class="invalid-feedback">
+                                      <div *ngIf="newContratFormGroup.controls['dateDebut'].errors['required']">Champ obligatoire</div>
+                                    </div>
+                                  </div>
+                                </div>
+                  
+                                <!--<div class="form-group">-->
+                                <div class="form-group">
+                                  <label for="inputEmail3" class="form-label">Date fin</label>
+                                  <div class="col-sm-12">
+                                    <input type="date" class="form-control" formControlName="dateFin" id="inputEmail3"
+                                      placeholder="date fin"
+                                      [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateFin'].errors}">
+                                    <div *ngIf="submitted && newContratFormGroup.controls['dateFin'].errors" class="invalid-feedback">
+                                      <div *ngIf="newContratFormGroup.controls['dateFin'].errors['required']">Champ obligatoire</div>
+                                    </div>
+                                  </div>
+                                </div>
+                  
+                                <div class="col-md-12 imput-group">
+                                  <div class="input-group-propend">
+                                    <span class="input-group-text">categorie Initiale</span>
+                                  </div>
+                                  <select required class="form-control" formControlName="echelon">
+                                    <option [value]="echelon.categorie.idCateg" *ngFor="let echelon of ListEchelon">
+                                      {{echelon.categorie.libelleCateg}}
+                                    </option>
+                                  </select>
+                                </div>
+                  
+                             <!---- <div class="form-row">
+                                
+                                  <div class="col">
+                                    <label for="inputEmail3" class="form-label">categorie Initiale</label>
+                                    <div class="col-sm-9">
+                                      <input type="text" class="form-control" formControlName="categorieInitiale" id="inputEmail3"
+                                        placeholder="categorieInitiale"
+                                        [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['categorieInitiale'].errors}">
+                                      <div *ngIf="submitted && newContratFormGroup.controls['categorieInitiale'].errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="newContratFormGroup.controls['categorieInitiale'].errors['required']">Champ
+                                          obligatoire</div>
+                                      </div>
+                                    </div>-->
+                                    
+                                    <div class=form-group>
+                                      <label for="inputEmail3" class="form-label">Date entree Categorie</label>
+                                      <div class="col-sm-9">
+                                        <input type="date" class="form-control" formControlName="dateEntreeCateg" id="inputEmail3"
+                                          placeholder="date Entree Categorie"
+                                          [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateEntreeCateg'].errors}">
+                                        <div *ngIf="submitted && newContratFormGroup.controls['dateEntreeCateg'].errors"
+                                          class="invalid-feedback">
+                                          <div *ngIf="newContratFormGroup.controls['dateEntreeCateg'].errors['required']">Champ obligatoire
+                                          </div>
+                                        </div>
+                                      </div>
+                                      </div>
+                                  
+                  
+                                  <div class="col-sm-12 imput-group">
+                                    <div class="input-group-propend">
+                                      <span class="input-group-text">Echelon actuel</span>
+                                    </div>
+                                    <select required class="form-control" formControlName="echelon">
+                                      <option [value]="echelon.idEchel" *ngFor="let echelon of ListEchelon">
+                                        {{echelon.libelleEchel}}
+                                      </option>
+                                    </select>
+                                  </div>
+                                   
+                  
+                                  <div class="form-group">
+                  
+                                    <label for="inputEmail3" class="form-label">Date entree Echelon</label>
+                                    <div class="col-sm-12">
+                                      <input type="date" class="form-control" formControlName="dateEntreeEchelon" id="inputEmail3"
+                                        placeholder="dateEntreeEchelon"
+                                        [ngClass]="{'is-invalid':submitted && newContratFormGroup.controls['dateEntreeEchelon'].errors}">
+                                      <div *ngIf="submitted && newContratFormGroup.controls['dateEntreeEchelon'].errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="newContratFormGroup.controls['dateEntreeEchelon'].errors['required']">Champ
+                                          obligatoire</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                  
+                                  <div class="col-sm-12 imput-group">
+                                    <div class="form-group">
+                                      <label for="inputEmail3" class="form-label">Etat</label>
+                                      <select required class="form-control" formControlName="etat">
+                                        <option value="true">Actif</option>
+                                        <option value="false">Inactif</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                  <div class="m-3 imput-group">
+                                    <div class="input-group-propend">
+                                      <span class="input-group-text">Type contrat</span>
+                                    </div>
+                                    <select required class="form-control" formControlName="typeContrat">
+                                      <option [value]="typeContrat.idTypeC" *ngFor="let typeContrat of ListTypeC">
+                                        {{typeContrat.libelleTypeC}}
+                                      </option>
+                                    </select>
+                  
+                                  </div>
+                  
+                                  <div class="m-3 imput-group">
+                                    <div class="input-group-propend">
+                                      <span class="input-group-text">Agent</span>
+                                    </div>
+                                    <select required class="form-control" formControlName="agent">
+                                      <option [value]="agent.idAgent" *ngFor="let agent of ListAgent">
+                                        {{agent.nomAgent}}
+                                      </option>
+                                    </select>
+                                  </div>
+                  
+                                
+                  
+                                  <div class="modal-footer">
+                                    <div class="col-sm-12 text-center">
+                                      <button type="submit" class="btn btn-info" (click)="OnSaveContrat()"
+                                       >Ajouter</button>
+                                    </div>
+                                  </div>
+                            </form>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </tr>
+
+              </tbody>
+            </table>
+            <pagination-controls (pageChange)="p=$event"></pagination-controls>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,48 @@
+
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="card card-shadow mb-4">
+                            <div class="card-header border-0">
+                                <div *ngIf="grilleFiscale">
+                                <div class="custom-title-wrap bar-primary">
+                                    <div class="custom-title">Grille fiscale</div>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="card-body- pt-3 pb-4">
+                                <div class="table-responsive">
+                                    <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                                        <thead>
+                                        <tr >
+                                            <th>Id</th>
+                                            <th>Borne inférieure</th>
+                                            <th>Borne supérieure</th>
+                                            <th>Taux</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr *ngFor="let g of grilleFiscale| paginate:  {itemsPerPage: 5,
+                                            currentPage: p,totalItems:totalLength}">
+                                            <td>{{g.idGrilleFiscale}}</td>
+                                            <td>{{g.borneInf}}</td>
+                                            <td>{{g.borneSup}}</td>
+                                            <td>{{g.taux}}</td>
+                                            <td>
+                                                <button [disabled] = "true" class="b2 btn-success" (click)="OnEditGrilleFiscale(g.idGrilleFiscale)" [disabled] = "true" data-toggle="modal" data-target="#exampleModal">
+                                                <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                    
+                                                <button [disabled] = "true" class=" b2 btn-danger" (click)="OnDeleteGrilleFiscale(g.idGrilleFiscale)">
+                                                <span class="fa fa-trash-o"></span></button>
+                                            </td>
+                                        </tr>
+                                    
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            

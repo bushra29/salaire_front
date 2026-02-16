@@ -1,0 +1,77 @@
+<div class="row">
+    <div class="col-xl-7 col-md-7">
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="card" *ngIf="typeRubrique">
+                <div class="custom-title-wrap bar-primary">
+                    <div class="custom-title">Liste des TypeRubriques</div>
+                </div>
+            </div>
+            <div class="card-body">
+<table class="table">
+    <thead>
+        <tr >
+            <th scope="col">Id</th>
+            <th scope="col">Libelle du TypeRubrique</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of typeRubrique| paginate:  {itemsPerPage: 5,
+        currentPage: p,totalItems:totalLength}">
+            <!--*ngFor="let item of collection.data | paginate: config-->
+            <td>{{p.idTypeR}}</td>
+            <td>{{p.libelleTypeR}}</td>
+            <td>
+                <button class="b2 btn-success" (click)="OnEditTypeRubrique(p.idTypeR)" >
+                    <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                <button class=" b2 btn-danger" (click)="OnDeleteTypeRubrique(p.idTypeR)">
+                <span class="fa fa-trash-o"></span></button>
+            </td>
+        </tr>
+    </tbody>
+   <!-- -->
+  </table>
+  <pagination-controls (pageChange)="p=$event"></pagination-controls>
+</div>
+</div>
+</div>
+    </div>
+
+    <div class="col-xl-5 col-md-5" >
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div class="custom-title-wrap bar-warning">
+                    <div class="custom-title">Ajouter un TypeRubrique</div>
+                </div>
+            </div>
+            <div class="card-body" *ngIf="newTypeRubriqueFormGroup">
+                <form [formGroup]="newTypeRubriqueFormGroup" (ngSubmit)="OnSaveTypeRubrique()">
+                    <p *ngIf="errorMessage != '' " style="color:red;">{{errorMessage}}</p>
+                    <p *ngIf="successMsg != '' " style="color:green;">{{successMsg}}</p>
+                    <div class="form-group">
+                        <label for="inputEmail3" class="form-label">Libelle du TypeRubrique</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control"  formControlName="libelleTypeR" id="inputEmail3" placeholder="Nom du TypeRubrique"
+                            [ngClass]="{'is-invalid':submitted && newTypeRubriqueFormGroup.controls['libelleTypeR'].errors}">
+                            <div *ngIf="submitted && newTypeRubriqueFormGroup.controls['libelleTypeR'].errors" class="invalid-feedback">
+                                <div *ngIf="newTypeRubriqueFormGroup.controls['libelleTypeR'].errors['required']">Champ obligatoire</div>
+                            </div>
+                        </div>
+                        
+                    </div>
+    
+                    <div class="form-group row">
+                        <div class="col-sm-12 text-center">
+                            <button type="submit" class="btn btn-info">Ajouter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+   
+
+       
+
+
+</div>

@@ -1,0 +1,198 @@
+
+  <div class="">
+   
+    <div class="modal fade" id="monModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <!--<button type="button" class="close " data-dismiss="modal">X</button>-->
+            <!--<div class="custom-title-wrap bar-warning">-->
+            <div class="custom-title-wrap bar-warning">
+              Ajouter une rubrique</div>
+            <div><button type="button" class="close " data-dismiss="modal">X</button></div>
+
+            <!--</div>-->
+          </div>
+          <div class="modal-body" *ngIf="newRubriqueFormGroup">
+            <form class="" [formGroup]="newRubriqueFormGroup">
+
+          
+                <div class="form-group">
+                  <div class="col-sm-12">
+                      <input type="text" class="form-control"  formControlName="libelleRubri" id="inputEmail3" placeholder="libelle Rubrique"
+                      [ngClass]="{'is-invalid':submitted && newRubriqueFormGroup.controls['libelleRubri'].errors}">
+                      <div *ngIf="submitted && newRubriqueFormGroup.controls['libelleRubri'].errors" class="invalid-feedback">
+                          <div *ngIf="newRubriqueFormGroup.controls['libelleRubri'].errors['required']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="col-sm-12">
+                      <input type="text" class="form-control"  formControlName="taux" id="inputEmail3" placeholder="Taux">
+                      <div *ngIf="submitted && newRubriqueFormGroup.controls['taux'].errors" class="invalid-feedback">
+                          <div *ngIf="newRubriqueFormGroup.controls['taux'].errors['required']">Champ obligatoire</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-12 mput-group">
+                  <div class="input-group-propend">
+                    <span class="input-group-text">Portée</span>
+                  </div>
+                  <select required class="form-control" formControlName="portee">
+                    <option [value]="portee.idPortee" *ngFor="let portee of ListPortee">
+                      {{portee.libellePortee}}
+                    </option>
+                  </select>
+  
+                </div>
+<div><h1></h1></div>
+<div><h1></h1></div>
+                <div class="col-sm-12 imput-group">
+                  <div class="input-group-propend">
+                    <span class="input-group-text">Sens</span>
+                  </div>
+                  <select required class="form-control" formControlName="sens">
+                    <option [value]="sens.idSens" *ngFor="let sens of ListSens">
+                      {{sens.libelleSens}}
+                    </option>
+                  </select>
+  
+                </div>
+              
+              <div class="modal-footer">
+                <div class="col-sm-12 text-center">
+                  <button class="btn btn-info" (click)="OnSaveRubrique()" data-dismiss="modal">Ajouter</button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-------------------------------------------Fin formulaire------------------------------------------------------>
+  
+  <div class="row">
+    <div class="col-xl-12">
+        <div class="card card-shadow mb-4">
+            <div class="card-header border-0">
+                <div  *ngIf="rubrique">
+                <div class="custom-title-wrap bar-primary">
+                    <div class="custom-title">Liste des rubriques</div>
+                </div>
+            </div>
+            </div>
+            <div class="card-body- pt-3 pb-4">
+              <button class="btn btn-info btn-md" data-toggle="modal" data-target="#monModal">Nouvelle rubrique</button>
+                <div class="table-responsive">
+                    <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                        <thead>
+                            <tr >
+                                <th scope="col">Id</th>
+                                <th scope="col">Libelle</th>
+                                <th scope="col">Taux</th>
+                                <th scope="col">Portee</th>
+                                <th scope="col">Sens</th>
+                                <th class="text-center" scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        
+                         <tbody>
+                        <tr *ngFor="let p of rubrique| paginate:  {itemsPerPage: 5,
+                        currentPage: p,totalItems:totalLength}">
+
+                            <td >{{p.idRubrique}}</td>
+                            <td>{{p.libelleRubri}}</td>
+                            <td>{{p.taux}}</td>
+                            <td>{{p.portee.libellePortee}}</td>
+                            <td >{{p.sens.libelleSens}}</td>
+
+                            <td class="text-center">
+                                <button class="b2 btn-success" (click)="OnEditRubrique(p.idRubrique)" data-toggle="modal" data-target="#exampleModal" >
+                                    <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                <button class=" b2 btn-danger" (click)="OnDeleteRubrique(p.idRubrique)">
+                                <span class="fa fa-trash-o"></span></button>
+                            </td>
+                        </tr>
+                        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h5 class="modal-title" id="exampleModalLabel">Modifier rubrique</h5>
+                                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                  </button>
+                                </div>
+                                <div class="modal-body" *ngIf="newRubriqueFormGroup">
+                                  <form class="" [formGroup]="newRubriqueFormGroup">
+
+          
+                                    <div class="form-group">
+                                      <div class="col-sm-12">
+                                          <input type="text" class="form-control"  formControlName="libelleRubri" id="inputEmail3" placeholder="libelle Rubrique">
+                                          <div *ngIf="submitted && newRubriqueFormGroup.controls['libelleRubri'].errors" class="invalid-feedback">
+                                              <div *ngIf="newRubriqueFormGroup.controls['libelleRubri'].errors['required']">Champ obligatoire</div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                      <div class="col-sm-12">
+                                          <input type="text" class="form-control"  formControlName="taux" id="inputEmail3" placeholder="Taux">
+                                          <div *ngIf="submitted && newRubriqueFormGroup.controls['taux'].errors" class="invalid-feedback">
+                                              <div *ngIf="newRubriqueFormGroup.controls['taux'].errors['required']">Champ obligatoire</div>
+                                        </div>
+                                      </div>
+                                    </div>
+                    
+                                    <div class="col-sm-12 mput-group">
+                                      <div class="input-group-propend">
+                                        <span class="input-group-text">Portée</span>
+                                      </div>
+                                      <select required class="form-control" formControlName="portee">
+                                        <option [value]="portee.idPortee" *ngFor="let portee of ListPortee">
+                                          {{portee.libellePortee}}
+                                        </option>
+                                      </select>
+                      
+                                    </div>
+                    <div><h1></h1></div>
+                    <div><h1></h1></div>
+                                    <div class="col-sm-12 imput-group">
+                                      <div class="input-group-propend">
+                                        <span class="input-group-text">Sens</span>
+                                      </div>
+                                      <select required class="form-control" formControlName="sens">
+                                        <option [value]="sens.idSens" *ngFor="let sens of ListSens">
+                                          {{sens.libelleSens}}
+                                        </option>
+                                      </select>
+                      
+                                    </div>
+                                  
+                                  <div class="modal-footer">
+                                    <div class="col-sm-12 text-center">
+                                      <button class="btn btn-info" (click)="OnSaveRubrique()" data-dismiss="modal">Ajouter</button>
+                                    </div>
+                                  </div>
+                    
+                                </form>
+                                  </div>
+        
+                              </div>
+                            </div>
+                          </div>
+                    </tbody>
+                    </table>
+                    
+             <pagination-controls (pageChange)="p=$event"></pagination-controls>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

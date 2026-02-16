@@ -1,0 +1,193 @@
+
+    <div class="">
+      <div class="modal fade" id="monModal">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!--<button type="button" class="close " data-dismiss="modal">X</button>-->
+              <!--<div class="custom-title-wrap bar-warning">-->
+              <div class="custom-title-wrap bar-warning">
+                Ajouter un Retenue</div>
+              <div><button type="button" class="close " data-dismiss="modal">X</button></div>
+  
+              <!--</div>-->
+            </div>
+            <div class="modal-body" *ngIf="newRetenueFormGroup">
+              <form class="" [formGroup]="newRetenueFormGroup">
+
+                <div class="form-group">      
+                      <input type="text" class="form-control" formControlName="libelleRetenue" id="inputEmail3"
+                        placeholder="libelle"
+                        [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['libelleRetenue'].errors}">
+                      <div *ngIf="submitted && newRetenueFormGroup.controls['libelleRetenue'].errors" class="invalid-feedback">
+                        <div *ngIf="newRetenueFormGroup.controls['libelleRetenue'].errors['required']">Champ obligatoire</div>
+                      </div>
+                   
+                 
+
+
+                  <!--<div class="form-group">-->
+                  <div class="form-group">
+                      <input type="number" class="form-control" formControlName="tauxPatron" id="inputPassword3"
+                        placeholder="taux Patronnal"
+                        [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxPatron'].errors}">
+                      <div *ngIf="submitted && newRetenueFormGroup.controls['tauxPatron'].errors" class="invalid-feedback">
+                        <div *ngIf="newRetenueFormGroup.controls['tauxPatron'].errors['required']">Champ obligatoire
+                        </div>
+                      </div>
+                    </div>
+                  
+              
+  
+                  <div class="form-group">
+                      <input type="number" class="form-control" formControlName="tauxEmploy" id="inputPassword3"
+                        placeholder="taux Employé"
+                        [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxEmploy'].errors}">
+                      <div *ngIf="submitted && newRetenueFormGroup.controls['tauxEmploy'].errors" class="invalid-feedback">
+                        <div *ngIf="newRetenueFormGroup.controls['tauxEmploy'].errors['required']">Champ obligatoire
+                        </div>
+                      </div>
+                    </div>
+
+                  <div class="form-group">
+                      <input type="number" class="form-control" formControlName="tauxFixe" id="inputPassword3"
+                        placeholder="taux Fixe"
+                        [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxFixe'].errors}">
+                      <div *ngIf="submitted && newRetenueFormGroup.controls['tauxFixe'].errors" class="invalid-feedback">
+                        <div *ngIf="newRetenueFormGroup.controls['tauxFixe'].errors['required']">Champ obligatoire
+                        </div>
+                      </div>
+                    </div>
+                 
+  
+                <div class="modal-footer">
+                  <div class="col-sm-12 text-center">
+                    <button  class="btn btn-info" (click)="OnSaveRetenue()">Ajouter</button>
+                  </div>
+                </div>
+                </div>
+              </form>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-------------------------------------------Fin formulaire------------------------------------------------------>
+    
+    <div class="row">
+      <div class="col-xl-12">
+          <div class="card card-shadow mb-4">
+              <div class="card-header border-0">
+                  <div class="custom-title-wrap bar-primary">
+                    <div  *ngIf="retenue">
+                      <div class="custom-title">Liste des Retenues</div>
+                    </div>
+                  </div>
+              </div>
+              <div class="card-body- pt-3 pb-4">
+                <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#monModal">Nouvelle Retenue </button>
+
+                  <div class="table-responsive">
+                      <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                        <thead>
+                          <tr>
+                            <th scope="col">Id</th>
+                            <th scope="col">Libelle</th>
+                            <th scope="col">Taux Patronnal</th>
+                            <th scope="col">Taux employé</th>
+                            <th scope="col">Taux fixe</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let a of retenue| paginate:  {itemsPerPage: 5,
+                          currentPage: p,totalItems:totalLength}">
+                                  <td>{{a.idRetenue}}</td>
+                                  <td>{{a.libelleRetenue}}</td>
+                                  <td>{{a.tauxPatron}}</td>
+                                  <td>{{a.tauxEmploy}}</td>
+                                  <td>{{a.tauxFixe}}</td>
+                                  <td>
+                                    <button class="b2 btn-success" (click)="OnEditRetenue(a.idRetenue)" data-toggle="modal" data-target="#exampleModal">
+                                      <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                    <button class=" b2 btn-danger" (click)="OnDeleteRetenue(a.idRetenue)">
+                                      <span class="fa fa-trash-o"></span></button>
+                                  </td> 
+                  
+                  
+                                </tr>
+                                <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                  <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                      <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">Modifier la retenue</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                          <span aria-hidden="true">&times;</span>
+                                        </button>
+                                      </div>
+                                      <div class="modal-body" *ngIf="newRetenueFormGroup">
+                                        <form class="" [formGroup]="newRetenueFormGroup">
+                                          <div class="form-row">
+                                            <div class="col">
+                          
+                                              <div class="col-sm-9">
+                                                <input type="text" class="form-control" formControlName="libelleRetenue" id="inputEmail3"
+                                                  placeholder="libelle"
+                                                  [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['libelleRetenue'].errors}">
+                                              </div>
+                                            </div>
+                          
+                                            <!--<div class="form-group">-->
+                                            <div class="form-group">
+                                              <div class="col-sm-9">
+                                                <input type="number" class="form-control" formControlName="tauxPatron" id="inputPassword3"
+                                                  placeholder="taux Patronnal"
+                                                  [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxPatron'].errors}">
+                                              </div>
+                                            </div>
+                                        
+                            
+                                            <div class="form-group">
+                                              <div class="col-sm-9">
+                                                <input type="number" class="form-control" formControlName="tauxEmploy" id="inputPassword3"
+                                                  placeholder="taux Employé"
+                                                  [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxEmploy'].errors}">
+                                        
+                                                </div>
+                                              </div>
+                                            </div>
+                          
+                                            <div class="form-group">
+                                              <div class="col-sm-9">
+                                                <input type="number" class="form-control" formControlName="tauxFixe" id="inputPassword3"
+                                                  placeholder="taux Fixe"
+                                                  [ngClass]="{'is-invalid':submitted && newRetenueFormGroup.controls['tauxFixe'].errors}">
+                                                
+                                              </div>
+                                            </div>
+                            
+                                          <div class="modal-footer">
+                                            <div class="col-sm-12 text-center">
+                                              <button  class="btn btn-info" (click)="OnSaveRetenue()" data-dismiss="modal">Valider</button>
+                                            </div>
+                                          </div>
+                                          
+                                        </form>
+                                      </div>
+                                    
+                                    </div>
+                                  </div>
+                                </div>
+
+                        </tbody>
+                      </table>
+                        <pagination-controls (pageChange)="p=$event"></pagination-controls>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+
+

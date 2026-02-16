@@ -1,0 +1,26 @@
+.profile-image-pic{
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+  }
+
+  .bg-image{
+    background-size: 400px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .frame {
+    width: 500px;
+    height: 300px;
+    border: 3px solid #ccc;
+    background: rgb(238, 238, 238);
+    margin: auto;
+    padding: 200px 300px;
+  }
+  .marquee-rtl {
+    max-width: 30em;                      /* largeur de la fenêtre */
+    margin: 1em auto 2em;
+    border: 10px solid #F0F0FF;
+    overflow: hidden;                     /* masque tout ce qui dépasse */
+    box-shadow: 0 .25em .5em #CCC,inset 0 0 1em .25em #CCC;
+  }

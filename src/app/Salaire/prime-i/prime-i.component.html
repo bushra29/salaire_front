@@ -1,0 +1,252 @@
+<div class="col-md-12">
+    <div class="">
+      <div class="modal fade" id="monModal">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!--<button type="button" class="close " data-dismiss="modal">X</button>-->
+              <!--<div class="custom-title-wrap bar-warning">-->
+              <div class="custom-title-wrap bar-warning">
+                Ajouter une PrimeIndividuelle</div>
+              <div><button type="button" class="close " data-dismiss="modal">X</button></div>
+  
+              <!--</div>-->
+            </div>
+            <div class="modal-body" *ngIf="newPrimeIFormGroup">
+              <form class="" [formGroup]="newPrimeIFormGroup">
+  
+                  <!--<div class="form-group">-->
+
+                    <div class="col-sm-12 imput-group">
+                      <div class="input-group-propend">
+                        <span class="input-group-text">Rubrique*</span>
+                      </div>
+                      <select required class="form-control" formControlName="rubrique">
+                        <option [value]="rubrique.idRubrique" *ngFor="let rubrique of ListRubrique">
+                          {{rubrique.libelleRubri}}
+                        </option>
+                    </select>
+                    </div>
+                    <div><h1></h1></div>
+                    <div><h1></h1></div>
+                    <div><h1></h1></div>
+                    <div class="col-sm-12 imput-group">
+                      <div class="input-group-propend">
+                        <span class="input-group-text">Contrat*</span>
+                      </div>
+                      <select required class="form-control" formControlName="contrat">
+                        <option [value]="contrat.idContrat" *ngFor="let contrat of ListContrat">
+                          {{contrat.agent.nomAgent}}
+                        </option>
+                      </select>
+                    </div>
+                    <div><h1></h1></div>
+                    <div><h1></h1></div>
+                    <div><h1></h1></div>
+                  
+      <div><h1></h1></div>
+                  <div class="form-group">
+                    <div class="col-md-12">
+                      <input type="text" class="form-control form-control-sm" formControlName="montant" id="inputPassword3"
+                        placeholder="Montant"
+                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['montant'].errors}">
+                      <div *ngIf="submitted && newPrimeIFormGroup.controls['montant'].errors" class="invalid-feedback">
+                        <div *ngIf="newPrimeIFormGroup.controls['montant'].errors['nontant']">Champ obligatoire
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+               
+                  <div class="form-group">
+  
+                    <label for="inputPassword3" class="form-label">Date debut*</label>
+                    <div class="col-sm-12">
+                      <input type="date" class="form-control" formControlName="dateDebut" id="inputPassword3"
+                        placeholder="dateDebut"
+                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['dateDebut'].errors}">
+                      <div *ngIf="submitted && newPrimeIFormGroup.controls['dateDebut'].errors" class="invalid-feedback">
+                        <div *ngIf="newPrimeIFormGroup.controls['dateDebut'].errors['dateDebut']">Champ obligatoire</div>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div class="form-group">
+                    <label for="inputPassword3" class="form-label">Date fin*</label>
+                    <div class="col-sm-12">
+                      <input type="date" class="form-control" formControlName="dateFin" id="inputPassword3"
+                        placeholder="dateFin"
+                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['dateFin'].errors}">
+                      <div *ngIf="submitted && newPrimeIFormGroup.controls['dateFin'].errors" class="invalid-feedback">
+                        <div *ngIf="newPrimeIFormGroup.controls['dateFin'].errors['dateFin']">Champ obligatoire</div>
+                      </div>
+                    </div>
+                  </div>
+               
+  
+               
+                <div class="modal-footer">
+                  <div class="col-sm-12 text-center">
+                    <button class="btn btn-info" (click)="OnSavePrimeI()">Ajouter</button>
+                  </div>
+                </div>
+  
+              </form>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-------------------------------------------Fin formulaire------------------------------------------------------>
+
+<!--------------------------fin formulaire---------------------------------------------------------------->
+
+  <div class="col-md-12">
+      <div class="card card-shadow mb-4">
+          <div class="card-header border-0">
+            <div *ngIf="primeIndividuelle">
+              <div class="custom-title-wrap bar-primary">
+                  <div class="custom-title">Liste des primes individuelles</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body- pt-3 pb-4">
+            <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#monModal">Nouvelle Prime Individuelle </button>
+
+              <div class="table-responsive">
+                  <table id="data_table" class="table table-bordered table-striped" cellspacing="0">
+                      <thead>
+                        <tr>
+                          <th scope="col">Id</th>
+                          <th scope="col">Agent</th>
+                          <th scope="col">Rubrique</th>
+                          <th scope="col">Montant</th>
+                          <th scope="col">Date debut</th>
+                          <th scope="col">Date fin</th>
+                          
+                         
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                          <tbody>
+                            <tr *ngFor="let a of primeIndividuelle| paginate:  {itemsPerPage: 5,
+                              currentPage: p,totalItems:totalLength}">
+                                      <td>{{a.idPrimeI}}</td>
+                                      <td>{{a.contrat.agent.nomAgent}}</td>
+                                      <td>{{a.rubrique.libelleRubri}}</td>
+                                      <td>{{a.montant}}</td>
+                                      <td>{{a.dateDebut|date:"dd-MM-YYYY"}}</td>
+                                      <td>{{a.dateFin|date:"dd-MM-YYYY"}}</td>
+                                      
+                                      
+                                       <td>
+                                        <button class="b2 btn-success" (click)="OnEditPrimeI(a.idPrimeI)"  data-toggle="modal" data-target="#exampleModal">
+                                          <i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                        <button class=" b2 btn-danger" (click)="OnDeletePrimeI(a.idPrimeI)">
+                                          <span class="fa fa-trash-o"></span></button>
+                                      </td> 
+                      
+                      
+                                    </tr>
+                                        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                          <div class="modal-dialog" role="document">
+                                            <div class="modal-content">
+                                              <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Modifier la prime individuelle</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                  <span aria-hidden="true">&times;</span>
+                                                </button>
+                                              </div>
+                                              <div class="modal-body">
+                                                <div class="modal-body" *ngIf="newPrimeIFormGroup">
+                                                  <form class="" [formGroup]="newPrimeIFormGroup">
+                  
+                                  <!--<div class="form-group">-->
+                                  <div class="form-group">
+                                    <label for="inputPassword3" class="form-label">Montant*</label>
+                                    <div class="col-sm-9">
+                                      <input type="text" class="form-control" formControlName="montant" id="inputPassword3"
+                                        placeholder="Montant"
+                                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['montant'].errors}">
+                                      <div *ngIf="submitted && newPrimeIFormGroup.controls['montant'].errors" class="invalid-feedback">
+                                        <div *ngIf="newPrimeIFormGroup.controls['montant'].errors['montant']">Champ obligatoire
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                
+                  
+                  
+                                
+                                
+                                  <div class="form-group">
+                  
+                                    <label for="inputPassword3" class="form-label col-sm-9">Date debut*</label>
+                                    <div class="col-sm-9">
+                                      <input type="date" class="form-control" formControlName="dateDebut" id="inputPassword3"
+                                        placeholder="dateDebut"
+                                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['dateDebut'].errors}">
+                                      <div *ngIf="submitted && newPrimeIFormGroup.controls['dateDebut'].errors" class="invalid-feedback">
+                                        <div *ngIf="newPrimeIFormGroup.controls['dateDebut'].errors['required']">Champ obligatoire</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                  
+                                  <div class="form-group">
+                                    <label for="inputPassword3" class="form-label">Date fin*</label>
+                                    <div class="col-sm-9">
+                                      <input type="date" class="form-control" formControlName="dateFin" id="inputPassword3"
+                                        placeholder="dateFin"
+                                        [ngClass]="{'is-invalid':submitted && newPrimeIFormGroup.controls['dateFin'].errors}">
+                                      <div *ngIf="submitted && newPrimeIFormGroup.controls['dateFin'].errors" class="invalid-feedback">
+                                        <div *ngIf="newPrimeIFormGroup.controls['dateFin'].errors['required']">Champ obligatoire</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                               
+                  
+                                <div class="m-3 imput-group">
+                                  <div class="input-group-propend">
+                                    <span class="input-group-text">Contrat*</span>
+                                  </div>
+                                  <select required class="form-control" formControlName="contrat">
+                                    <option [value]="contrat.idContrat" *ngFor="let contrat of ListContrat">
+                                      {{contrat.idContrat}}
+                                    </option>
+                                  </select>
+                                </div>
+                
+                                <div class="m-3 imput-group">
+                                  <div class="input-group-propend">
+                                    <span class="input-group-text">Rubrique*</span>
+                                  </div>
+                                  <select required class="form-control" formControlName="rubrique">
+                                    <option [value]="rubrique.idRubrique" *ngFor="let rubrique of ListRubrique">
+                                      {{rubrique.libelleRubri}}
+                                    </option>
+                                </select>
+                                </div>
+                              
+                  
+                                <div class="modal-footer">
+                                  <div class="col-sm-12 text-center">
+                                    <button  class="btn btn-info" (click)="OnSavePrimeI()" data-dismiss="modal">Valider</button>
+                                  </div>
+                                </div>
+                  
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+      
+                  </tbody>
+                  </table>
+                  <pagination-controls (pageChange)="p=$event"></pagination-controls>
+              </div>
+          </div>
+      </div>
+  </div>
+
+              
